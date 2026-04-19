@@ -1,0 +1,35 @@
+{
+  "entities": {
+    "Contestant": {
+      "title": "Contestant",
+      "description": "A competitor in the creative arts competition.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Name of the contestant" },
+        "score": { "type": "number", "description": "Score assigned to the contestant" },
+        "isApproved": { "type": "boolean", "description": "Whether the certificate for this contestant is approved" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the contestant was added" }
+      },
+      "required": ["name", "score"]
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "Global application settings.",
+      "type": "object",
+      "properties": {
+        "certificatesPublished": { "type": "boolean", "description": "Whether certificates are available for download" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/contestants/{contestantId}": {
+      "schema": "Contestant",
+      "description": "List of competitors and their scores."
+    },
+    "/settings/global": {
+      "schema": "Settings",
+      "description": "Global toggle for certificate availability."
+    }
+  }
+}

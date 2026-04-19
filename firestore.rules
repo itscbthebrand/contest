@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Contestants collection - Public access as per user request to remove login
+    match /contestants/{contestantId} {
+      allow read, write: if true;
+    }
+
+    // Settings document - Public access
+    match /settings/global {
+      allow read, write: if true;
+    }
+  }
+}

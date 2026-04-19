@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+@theme {
+  --font-sans: "Inter", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
+  --font-bengali: "Hind Siliguri", sans-serif;
+  --font-serif: "Playfair Display", "Hind Siliguri", serif;
+
+  --color-vibrant-red: #FF6B6B;
+  --color-vibrant-teal: #4ECDC4;
+  --color-vibrant-yellow: #FFE66D;
+  --color-vibrant-dark: #2D3436;
+  --color-vibrant-bg: #FFFBF0;
+}
+
+body {
+  @apply bg-vibrant-bg text-vibrant-dark;
+  font-family: var(--font-sans);
+}
